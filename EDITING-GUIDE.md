@@ -7,7 +7,9 @@ This folder contains the full website.
 - `index.html` controls the page content, sections, links, and form fields.
 - `styles.css` controls the colors, spacing, layout, mobile design, and visual styling.
 - `script.js` controls the mobile menu and the client application email draft.
-- `assets/sjcg-hero.png` is the main hero image.
+- `assets/sjcg-hero.jpg` is the main hero image.
+- `assets/favicon.svg` is the browser tab icon.
+- `assets/logos/` holds official client logo files.
 
 ## How to preview
 
@@ -33,23 +35,89 @@ Search in `index.html` for:
 
 Replace the URLs as needed.
 
-### Change the application email
+### Change the club email
 
-Open `script.js` and change:
+The address appears in three places. Update all three:
 
-```js
-const clubEmail = "sjconsultinggroup@sjsu.edu";
-```
+1. `script.js` — `const clubEmail = "sjsuconsulting@gmail.com";`
+2. `index.html` — the client application paragraph
+3. `index.html` — the footer
 
-### Add official client logos
+### Add a client logo
 
-Put logo image files inside the `assets` folder, then replace the logo cards in `index.html` with image tags.
+Client cards live in the `.logo-wall` block in `index.html`. There are two kinds:
 
-Example:
+**With an official logo file** — the client sent us their logo:
 
 ```html
-<img src="assets/company-logo.png" alt="Company name logo" />
+<article class="logo-card">
+  <span>Featured client</span>
+  <div class="logo-tile">
+    <img class="logo-img" src="assets/logos/company.svg" alt="Company name logo" loading="lazy" />
+  </div>
+  <small>Company Name</small>
+</article>
 ```
+
+**Without one yet** — sets the name in our own type:
+
+```html
+<article class="logo-card">
+  <span>Featured client</span>
+  <p class="logo-wordmark">Company Name</p>
+</article>
+```
+
+To upgrade a card, drop the file into `assets/logos/` and swap the `<p>` for a
+`.logo-tile` block.
+
+**If the logo is square or close to square, add `is-square`:**
+`<img class="logo-img is-square" ...>`. Without it a square mark reads as half the
+size of a wide wordmark sitting next to it.
+
+**Do not re-create a company's logo in CSS or redraw it by hand.** An approximation
+looks worse than plain text and misrepresents their brand. Ask the client for their
+logo file — that request is also how you get permission to display it. Some companies
+(NVIDIA is one) require written permission before their logo goes on your site at all;
+check before adding a large company.
+
+The white `.logo-tile` exists so logo files with transparent backgrounds and files
+flattened onto white both land the same way. Don't remove it — without it, any
+white-background logo shows as a white rectangle on the tinted card.
+
+Wide logos are capped at 58px tall, square ones at 76px, both at the tile width, so
+any reasonable file works. SVG is best; otherwise export a PNG around 320–400px on its
+long edge and keep it under ~50 KB.
+
+The wall is a centred flex row, so it takes any number of clients — a row that doesn't
+fill centres itself instead of leaving a gap. Three per row on desktop, two on tablet,
+one on phone.
+
+### Add the recruitment timeline back
+
+The analyst recruitment timeline was removed because there were no official dates.
+To restore it, recover the `.timeline-strip` block and its CSS from git history:
+
+```bash
+git show c93eca6:index.html
+```
+
+Copy the block back into the Workshops section, and include the year in each date.
+
+### Replace the hero image
+
+Keep it under ~200 KB. A 1600px-wide JPEG at quality 80–85 is the right target — the
+original was a 1.8 MB PNG, which was most of the page's total weight. Update the
+`width` and `height` attributes on the `<img>` in `index.html` to match the new file.
+
+## Before publishing — check these
+
+- The site is designed to work at every width. After any layout change, check it at
+  phone width (~375px), tablet (~800px), and desktop (~1280px). The nav switches to a
+  menu button below 1050px.
+- The social share preview (`og:image`, `og:url`) uses relative paths. Once the site
+  has a final domain, change those to full `https://` URLs in the `<head>` or link
+  previews on LinkedIn and iMessage will not show an image.
 
 ## How to publish after edits
 

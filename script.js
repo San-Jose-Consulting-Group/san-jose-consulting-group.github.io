@@ -1,18 +1,28 @@
-const clubEmail = "sjconsultinggroup@sjsu.edu";
+const clubEmail = "sjsuconsulting@gmail.com";
 
 const navToggle = document.querySelector(".nav-toggle");
 const siteNav = document.querySelector(".site-nav");
 
+function setNavOpen(open) {
+  navToggle?.setAttribute("aria-expanded", String(open));
+  navToggle?.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+  siteNav?.classList.toggle("is-open", open);
+}
+
 navToggle?.addEventListener("click", () => {
-  const expanded = navToggle.getAttribute("aria-expanded") === "true";
-  navToggle.setAttribute("aria-expanded", String(!expanded));
-  siteNav?.classList.toggle("is-open");
+  setNavOpen(navToggle.getAttribute("aria-expanded") !== "true");
 });
 
 siteNav?.addEventListener("click", (event) => {
   if (event.target instanceof HTMLAnchorElement) {
-    navToggle?.setAttribute("aria-expanded", "false");
-    siteNav.classList.remove("is-open");
+    setNavOpen(false);
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && siteNav?.classList.contains("is-open")) {
+    setNavOpen(false);
+    navToggle?.focus();
   }
 });
 
@@ -40,7 +50,9 @@ form?.addEventListener("submit", (event) => {
   const mailto = `mailto:${clubEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   window.location.href = mailto;
 
+  // Not every visitor has a mail client wired up to mailto: links, so always
+  // leave the address on screen rather than assuming the draft opened.
   if (note) {
-    note.textContent = `Opening an email draft to ${clubEmail}.`;
+    note.textContent = `Opening an email draft to ${clubEmail}. If nothing happens, email us directly at ${clubEmail}.`;
   }
 });

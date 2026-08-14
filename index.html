@@ -8,6 +8,28 @@
       name="description"
       content="San Jose Consulting Group at SJSU connects student consultants with local businesses, startups, and community organizations through strategy projects, workshops, and speaker events."
     />
+    <meta name="theme-color" content="#0a2a66" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+    <!-- Social sharing preview (Instagram bio links, LinkedIn posts, iMessage, Slack).
+         og:url and og:image should be full https:// URLs once the site has its final domain. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="San Jose Consulting Group" />
+    <meta property="og:title" content="San Jose Consulting Group at SJSU" />
+    <meta
+      property="og:description"
+      content="Student-led consulting at San Jose State University. We partner with companies, nonprofits, and campus ventures on research, strategy, and execution-ready plans."
+    />
+    <meta property="og:image" content="assets/sjcg-hero.jpg" />
+    <meta property="og:image:alt" content="SJCG student consultants presenting business strategy work" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="San Jose Consulting Group at SJSU" />
+    <meta
+      name="twitter:description"
+      content="Student-led consulting at San Jose State University."
+    />
+    <meta name="twitter:image" content="assets/sjcg-hero.jpg" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -28,13 +50,14 @@
           <small>The San Jose Consulting Group</small>
         </span>
       </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span></span>
-        <span></span>
-        <span></span>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
       </button>
-      <nav id="site-nav" class="site-nav">
+      <nav id="site-nav" class="site-nav" aria-label="Main">
         <a href="#clients">Clients</a>
+        <a href="#services">Services</a>
         <a href="#projects">Projects</a>
         <a href="#programs">Workshops</a>
         <a href="#join">Join</a>
@@ -45,7 +68,14 @@
 
     <main id="top">
       <section class="hero" aria-labelledby="hero-title">
-        <img class="hero-image" src="assets/sjcg-hero.png" alt="Student consultants collaborating on business strategy" />
+        <img
+          class="hero-image"
+          src="assets/sjcg-hero.jpg"
+          alt="Student consultants collaborating on business strategy"
+          width="1600"
+          height="757"
+          fetchpriority="high"
+        />
         <div class="hero-overlay"></div>
         <div class="hero-content">
           <p class="eyebrow">The San Jose Consulting Group</p>
@@ -116,33 +146,46 @@
             <p>A student team conducts research, analysis, and weekly check-ins before presenting recommendations.</p>
           </article>
         </div>
+        <!-- Logo wall. Each card is an eyebrow, a logo, and a caption.
+             Logos sit on a white .logo-tile so files with a white background and
+             files with transparency both land consistently on the tinted card.
+             A client with no logo file yet uses <p class="logo-wordmark">Name</p>
+             in place of the tile - never redraw someone's logo by hand. -->
         <div class="client-showcase logo-wall" aria-label="Companies and organizations SJCG has worked with">
-          <article class="logo-card runway">
+          <article class="logo-card">
             <span>Featured client</span>
-            <strong class="logo-mark">RA</strong>
+            <div class="logo-tile">
+              <img class="logo-img is-square" src="assets/logos/runway-avenue.png" alt="Runway Avenue logo" width="320" height="320" loading="lazy" />
+            </div>
             <small>Runway Avenue</small>
           </article>
-          <article class="logo-card nvidia">
-            <span>Featured client</span>
-            <strong class="logo-mark">NVIDIA</strong>
-          </article>
-          <article class="logo-card lwv">
+          <article class="logo-card">
             <span>Community partner</span>
-            <strong class="logo-mark">LWV</strong>
+            <div class="logo-tile">
+              <img class="logo-img" src="assets/logos/league-of-women-voters.png" alt="League of Women Voters logo" width="400" height="270" loading="lazy" />
+            </div>
             <small>League of Women Voters</small>
           </article>
-          <article class="logo-card aura">
+          <article class="logo-card">
             <span>Local business</span>
-            <strong class="logo-mark">AURA</strong>
-            <small>Tea</small>
+            <div class="logo-tile">
+              <img class="logo-img is-square" src="assets/logos/aura-tea.png" alt="Aura Tea &amp; Coffee logo" width="320" height="320" loading="lazy" />
+            </div>
+            <small>Aura Tea &amp; Coffee</small>
           </article>
-          <article class="logo-card extern">
+          <article class="logo-card">
             <span>Startup partner</span>
-            <strong class="logo-mark">Extern</strong>
+            <div class="logo-tile">
+              <img class="logo-img" src="assets/logos/extern.svg" alt="Extern logo" width="1920" height="438" loading="lazy" />
+            </div>
+            <small>Extern</small>
           </article>
-          <article class="logo-card braven">
+          <article class="logo-card">
             <span>Nonprofit partner</span>
-            <strong class="logo-mark">BRAVEN</strong>
+            <div class="logo-tile">
+              <img class="logo-img" src="assets/logos/braven.png" alt="Braven logo" width="400" height="209" loading="lazy" />
+            </div>
+            <small>Braven</small>
           </article>
         </div>
       </section>
@@ -231,24 +274,9 @@
             <p>Practice executive-style slides, concise storytelling, and the delivery habits expected in client readouts.</p>
           </article>
         </div>
-        <div class="timeline-strip" aria-label="Example analyst recruitment timeline">
-          <div>
-            <span>Applications open</span>
-            <strong>Sept. 4</strong>
-          </div>
-          <div>
-            <span>Applications close</span>
-            <strong>Sept. 11</strong>
-          </div>
-          <div>
-            <span>Interviews</span>
-            <strong>Sept. 12</strong>
-          </div>
-          <div>
-            <span>Projects begin</span>
-            <strong>Sept. 17</strong>
-          </div>
-        </div>
+        <!-- Analyst recruitment timeline: removed until official Fall dates are set.
+             To bring it back, restore the .timeline-strip block from git history
+             (commit c93eca6) and fill in real dates including the year. -->
       </section>
 
       <section id="join" class="section join-section">
@@ -294,32 +322,43 @@
         <div class="exec-grid board-grid">
           <article class="exec-card featured board-card">
             <p class="role">President</p>
-            <h3>Client Partnerships & Strategy</h3>
+            <h3>David Tessmann</h3>
+            <p class="portfolio">Client Partnerships &amp; Strategy</p>
           </article>
           <article class="exec-card board-card">
             <p class="role">Vice President</p>
-            <h3>Club Operations</h3>
+            <h3>Tristan Lowe</h3>
+            <p class="portfolio">Club Operations</p>
           </article>
           <article class="exec-card board-card">
             <p class="role">VP of Finance</p>
-            <h3>Funding & Budget</h3>
+            <h3>Harsimar Kaur</h3>
+            <p class="portfolio">Funding &amp; Budget</p>
           </article>
           <article class="exec-card board-card">
             <p class="role">VP of Marketing</p>
-            <h3>Brand & Social Media</h3>
+            <h3>Ronan Kinczel &amp; Disha Ananthula</h3>
+            <p class="portfolio">Brand &amp; Social Media</p>
           </article>
           <article class="exec-card board-card">
             <p class="role">VP of Workshops</p>
-            <h3>Events & Speaker Programming</h3>
+            <h3>Smrithi Amrith</h3>
+            <p class="portfolio">Events &amp; Speaker Programming</p>
           </article>
           <article class="exec-card board-card">
             <p class="role">VP of Engagement</p>
-            <h3>Communications & LinkedIn</h3>
+            <h3>Santiago Alvarez</h3>
+            <p class="portfolio">Communications &amp; LinkedIn</p>
+          </article>
+          <article class="exec-card board-card">
+            <p class="role">VP of Recruitment</p>
+            <h3>Mathew Luc &amp; Ronan Kinczel</h3>
+            <p class="portfolio">Analyst Recruiting &amp; Onboarding</p>
           </article>
         </div>
         <div class="team-links">
           <a href="https://www.instagram.com/sjsuconsulting/?hl=en" target="_blank" rel="noreferrer">Instagram</a>
-          <a href="https://www.linkedin.com/search/results/people/?origin=COMPANY_PAGE_CANNED_SEARCH&network=%5B%22F%22%5D&currentCompany=%5B%2289926126%22%5D" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://www.linkedin.com/company/san-jose-consulting-group/" target="_blank" rel="noreferrer">LinkedIn</a>
           <a href="https://linktr.ee/sjsuconsulting" target="_blank" rel="noreferrer">Linktree</a>
         </div>
       </section>
@@ -329,8 +368,9 @@
           <p class="eyebrow dark">Client application</p>
           <h2>Apply to work with SJCG</h2>
           <p>
-            Complete the form and your application will open as a ready-to-send email to SJCG. Once the official club
-            intake form is ready, this section can be swapped to a Google Form or Airtable form.
+            Complete the form and your application will open as a ready-to-send email to our team. Prefer to reach out
+            directly? Email us at
+            <a class="inline-link" href="mailto:sjsuconsulting@gmail.com">sjsuconsulting@gmail.com</a>.
           </p>
         </div>
         <form class="apply-form" data-apply-form>
@@ -379,10 +419,11 @@
       <div>
         <strong>San Jose Consulting Group</strong>
         <p>Student-led consulting at San Jose State University.</p>
+        <p><a class="footer-email" href="mailto:sjsuconsulting@gmail.com">sjsuconsulting@gmail.com</a></p>
       </div>
       <div class="footer-links">
         <a href="https://www.instagram.com/sjsuconsulting/?hl=en" target="_blank" rel="noreferrer">Instagram</a>
-        <a href="https://www.linkedin.com/search/results/people/?origin=COMPANY_PAGE_CANNED_SEARCH&network=%5B%22F%22%5D&currentCompany=%5B%2289926126%22%5D" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="https://www.linkedin.com/company/san-jose-consulting-group/" target="_blank" rel="noreferrer">LinkedIn</a>
         <a href="https://linktr.ee/sjsuconsulting" target="_blank" rel="noreferrer">Linktree</a>
         <a href="#apply">Client application</a>
       </div>

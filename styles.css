@@ -66,17 +66,18 @@ a {
   border-radius: 8px;
   color: var(--white);
   display: inline-flex;
-  font-weight: 500;
-  height: 42px;
+  flex: none;
+  font-weight: 600;
+  gap: 3px;
+  height: 44px;
   justify-content: center;
   letter-spacing: 0;
-  overflow: hidden;
   position: relative;
-  width: 42px;
+  width: 44px;
 }
 
 .brand-mark span {
-  font-size: 0.86rem;
+  font-size: 0.7rem;
   position: relative;
   z-index: 1;
 }
@@ -89,9 +90,9 @@ a {
 }
 
 .brand-mark i {
-  height: 13px;
-  margin-left: 2px;
-  width: 15px;
+  flex: none;
+  height: 9px;
+  width: 8px;
 }
 
 .brand strong,
@@ -322,32 +323,35 @@ h3 {
   grid-template-columns: auto auto;
   justify-content: center;
   min-width: 132px;
-  padding: 22px;
+  overflow: hidden;
+  padding: 14px;
   position: relative;
   width: 132px;
 }
 
 .profile-logo span {
-  font-size: 2.55rem;
+  font-size: 1.75rem;
   font-weight: 500;
   letter-spacing: 0;
   line-height: 1;
 }
 
 .profile-logo i {
-  height: 26px;
-  margin-left: 7px;
-  margin-top: 5px;
-  width: 34px;
+  flex: none;
+  height: 17px;
+  margin-left: 6px;
+  margin-top: 4px;
+  width: 20px;
 }
 
 .profile-logo small {
-  bottom: 34px;
+  bottom: 24px;
   font-size: 0.5rem;
   font-weight: 600;
-  left: 0;
+  left: 18px;
+  line-height: 1.15;
   position: absolute;
-  right: 0;
+  right: 18px;
   text-align: center;
 }
 
@@ -398,16 +402,20 @@ h3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+/* Flex rather than a fixed 3-column grid: the wall holds an arbitrary number of
+   clients, and a wrapped final row centres itself instead of leaving a hole. */
 .client-showcase {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   gap: 16px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-content: center;
   margin: 30px auto 0;
   max-width: 1180px;
 }
 
 .client-showcase article {
   aspect-ratio: 1.5;
+  flex: 0 1 calc(33.333% - 11px);
   background:
     linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(143, 165, 211, 0.5)),
     radial-gradient(circle at 20% 20%, rgba(18, 63, 141, 0.3), transparent 42%),
@@ -424,9 +432,19 @@ h3 {
   position: relative;
 }
 
-.logo-card {
-  align-items: center;
-  gap: 8px;
+/* Three fixed rows so the eyebrow always pins to the top and the caption to the
+   bottom. Without this, cards that have a <small> caption push their eyebrow up
+   and the row of labels reads ragged.
+   Selector must out-specify `.client-showcase article`, which sets display:flex. */
+.client-showcase .logo-card {
+  display: grid;
+  gap: 10px;
+  /* Explicit full-width column: an `auto` column sizes to the widest item's
+     max-content, which made the eyebrow's width cap the wordmark and forced
+     short names like "Aura Tea" to wrap. */
+  grid-template-columns: 100%;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
   text-align: center;
 }
 
@@ -435,25 +453,55 @@ h3 {
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.06em;
-  margin-bottom: 8px;
   position: relative;
   text-transform: uppercase;
   z-index: 1;
 }
 
-.logo-card .logo-mark {
+/* White tile behind every logo. Client files arrive in both flavours — some with
+   transparency, some flattened onto white — and a tile lands them identically
+   instead of showing white rectangles on the tinted card. */
+.logo-card .logo-tile {
   align-items: center;
-  color: var(--navy);
-  display: inline-flex;
-  font-family: Inter, system-ui, sans-serif;
-  font-size: clamp(1.7rem, 3vw, 2.6rem);
-  font-style: normal;
-  font-weight: 800;
+  align-self: center;
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(7, 26, 63, 0.08);
+  display: flex;
   justify-content: center;
-  letter-spacing: 0;
-  line-height: 1;
+  min-height: 104px;
+  padding: 14px 18px;
   position: relative;
-  text-shadow: none;
+  width: 100%;
+  z-index: 1;
+}
+
+/* Wide wordmarks are capped by width, so height alone keeps them in line. */
+.logo-card .logo-img {
+  max-height: 58px;
+  max-width: 100%;
+  object-fit: contain;
+  width: auto;
+}
+
+/* Square and near-square marks need more height to carry the same optical
+   weight as a wordmark — at a shared 58px cap they read as half the size. */
+.logo-card .logo-img.is-square {
+  max-height: 76px;
+}
+
+/* Fallback for clients whose official logo file we don't have yet: their name in
+   SJCG's own type. Never re-draw someone else's logo in CSS. */
+.logo-card .logo-wordmark {
+  align-self: center;
+  color: var(--navy);
+  font-size: clamp(1.15rem, 2.1vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  margin: 0;
+  position: relative;
+  text-wrap: balance;
   z-index: 1;
 }
 
@@ -462,79 +510,6 @@ h3 {
   font-weight: 800;
   position: relative;
   z-index: 1;
-}
-
-.logo-card.runway .logo-mark {
-  color: #7c2d13;
-  font-family: Georgia, serif;
-  font-size: clamp(2rem, 4vw, 3.4rem);
-  padding-top: 10px;
-}
-
-.logo-card.runway .logo-mark::before {
-  background: #7c2d13;
-  content: "";
-  height: 5px;
-  left: 4px;
-  position: absolute;
-  right: 4px;
-  top: 0;
-}
-
-.logo-card.nvidia .logo-mark {
-  color: #70b62c;
-}
-
-.logo-card.nvidia .logo-mark::before {
-  background: #70b62c;
-  border-radius: 6px;
-  content: "";
-  height: 34px;
-  margin-right: 10px;
-  width: 34px;
-}
-
-.logo-card.lwv .logo-mark {
-  color: #0c376d;
-  font-size: clamp(2.4rem, 4vw, 3.6rem);
-}
-
-.logo-card.lwv .logo-mark::after {
-  background: #d33638;
-  bottom: -8px;
-  content: "";
-  height: 8px;
-  left: 8px;
-  position: absolute;
-  transform: rotate(-8deg);
-  width: 82%;
-}
-
-.logo-card.aura .logo-mark {
-  background: #b77cff;
-  border-radius: 999px 999px 18px 18px;
-  color: var(--white);
-  padding: 12px 18px 10px;
-}
-
-.logo-card.extern .logo-mark {
-  color: #102144;
-  font-family: "Playfair Display", Georgia, serif;
-  font-style: italic;
-}
-
-.logo-card.braven .logo-mark {
-  color: #243457;
-  letter-spacing: 0.04em;
-}
-
-.logo-card.braven .logo-mark::before {
-  border: 5px solid #f15b46;
-  border-radius: 50%;
-  content: "";
-  height: 26px;
-  margin-right: 10px;
-  width: 26px;
 }
 
 .client-showcase article::after {
@@ -680,6 +655,12 @@ h3 {
   grid-template-columns: 1.25fr 1fr 1fr;
 }
 
+/* The featured card spans both rows, so the last card widens to fill the
+   remaining two columns instead of leaving an empty cell. */
+.program-grid article:last-child {
+  grid-column: span 2;
+}
+
 .program-card.featured {
   background:
     linear-gradient(140deg, rgba(10, 42, 102, 0.95), rgba(7, 26, 63, 0.98)),
@@ -698,45 +679,6 @@ h3 {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.timeline-strip {
-  background:
-    linear-gradient(100deg, rgba(238, 242, 250, 0.96), rgba(18, 63, 141, 0.18)),
-    var(--silver);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  display: grid;
-  gap: 0;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 22px auto 0;
-  max-width: 1180px;
-  overflow: hidden;
-}
-
-.timeline-strip div {
-  border-left: 1px solid rgba(10, 42, 102, 0.16);
-  padding: 20px;
-  position: relative;
-}
-
-.timeline-strip div:first-child {
-  border-left: 0;
-}
-
-.timeline-strip span {
-  color: var(--muted);
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 800;
-  margin-bottom: 8px;
-  text-transform: uppercase;
-}
-
-.timeline-strip strong {
-  color: var(--navy);
-  display: block;
-  font-size: 1.35rem;
 }
 
 .join-section {
@@ -841,10 +783,27 @@ h3 {
   color: var(--white);
 }
 
+/* Seven roles: a full-width President plus six cards in two columns fills three
+   rows exactly, so no card needs to widen to close a gap. If the board size
+   changes to an odd number of non-President roles, give the last card
+   `grid-column: 1 / -1` again (and reset it in the mobile query). */
+
+/* The person's name is the headline; the portfolio is the supporting line. */
 .board-card h3 {
-  font-size: clamp(1.2rem, 2vw, 1.55rem);
-  line-height: 1.1;
-  margin: 18px 0 0;
+  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+  line-height: 1.15;
+  margin: 14px 0 0;
+}
+
+.board-card .portfolio {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin: 6px 0 0;
+}
+
+.exec-card.featured .portfolio {
+  color: rgba(255, 255, 255, 0.76);
 }
 
 .role {
@@ -958,11 +917,30 @@ textarea:focus {
   margin: 4px 0 0;
 }
 
+.footer-email {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.footer-email:hover,
+.footer-email:focus-visible {
+  text-decoration: underline;
+}
+
+.inline-link {
+  color: var(--navy-2);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .footer-links a {
   border-color: rgba(255, 255, 255, 0.25);
 }
 
-@media (max-width: 900px) {
+/* Switch to the menu button at 1050px, not 900px: seven nav items crowd the
+   brand lockup well before 900px. */
+@media (max-width: 1050px) {
   .nav-toggle {
     display: block;
   }
@@ -976,7 +954,7 @@ textarea:focus {
     padding: 14px 18px 20px;
     position: absolute;
     right: 0;
-    top: 75px;
+    top: 100%;
   }
 
   .site-nav.is-open {
@@ -993,7 +971,7 @@ textarea:focus {
 
   .hero {
     min-height: auto;
-    padding-bottom: 34px;
+    padding-bottom: 64px;
     padding-top: 126px;
   }
 
@@ -1006,20 +984,21 @@ textarea:focus {
   }
 
   .client-flow,
-  .client-showcase,
   .exec-grid,
   .join-panel,
   .project-grid,
-  .program-grid,
-  .timeline-strip {
+  .program-grid {
     grid-template-columns: 1fr;
   }
 
-  .logo-wall {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .client-showcase article {
+    flex-basis: calc(50% - 8px);
   }
 
+  /* Single-column now, so the desktop spans must be cleared — a leftover
+     `span 2` would invent a second column. */
   .exec-card.featured,
+  .program-grid article:last-child,
   .team-links {
     grid-column: auto;
   }
@@ -1028,8 +1007,10 @@ textarea:focus {
     grid-row: auto;
   }
 
+  /* Was -230px, which pulled the white band up over the hero copy and hid all
+     three hero buttons underneath it between 621px and 900px. */
   .intro {
-    margin-top: -230px;
+    margin-top: 0;
   }
 
   .profile-links {
@@ -1040,10 +1021,6 @@ textarea:focus {
 @media (max-width: 620px) {
   .brand small {
     display: none;
-  }
-
-  .brand-mark {
-    width: 48px;
   }
 
   h1 {
@@ -1063,21 +1040,23 @@ textarea:focus {
     width: 100%;
   }
 
-  .intro {
-    margin-top: 0;
-  }
-
   .profile-logo {
     min-width: 112px;
     width: 112px;
   }
 
   .profile-logo span {
-    font-size: 2.05rem;
+    font-size: 1.5rem;
   }
 
-  .logo-wall {
-    grid-template-columns: 1fr;
+  .profile-logo small {
+    bottom: 20px;
+    left: 14px;
+    right: 14px;
+  }
+
+  .client-showcase article {
+    flex-basis: 100%;
   }
 
   .apply-form {
