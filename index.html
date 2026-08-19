@@ -12,7 +12,11 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 
     <!-- Social sharing preview (Instagram bio links, LinkedIn posts, iMessage, Slack).
-         og:url and og:image should be full https:// URLs once the site has its final domain. -->
+
+         SITE_URL below must be an absolute https:// URL — relative paths do not
+         work here, and LinkedIn/iMessage will show a blank card. Update all three
+         SITE_URL lines together if the site moves to a custom domain. -->
+    <meta property="og:url" content="https://davidtessmann.github.io/sjcg-website/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="San Jose Consulting Group" />
     <meta property="og:title" content="San Jose Consulting Group at SJSU" />
@@ -20,7 +24,7 @@
       property="og:description"
       content="Student-led consulting at San Jose State University. We partner with companies, nonprofits, and campus ventures on research, strategy, and execution-ready plans."
     />
-    <meta property="og:image" content="assets/sjcg-hero.jpg" />
+    <meta property="og:image" content="https://davidtessmann.github.io/sjcg-website/assets/sjcg-hero.jpg" />
     <meta property="og:image:alt" content="SJCG student consultants presenting business strategy work" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="San Jose Consulting Group at SJSU" />
@@ -28,7 +32,7 @@
       name="twitter:description"
       content="Student-led consulting at San Jose State University."
     />
-    <meta name="twitter:image" content="assets/sjcg-hero.jpg" />
+    <meta name="twitter:image" content="https://davidtessmann.github.io/sjcg-website/assets/sjcg-hero.jpg" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
