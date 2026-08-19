@@ -121,11 +121,39 @@ original was a 1.8 MB PNG, which was most of the page's total weight. Update the
 
 ## How to publish after edits
 
-If using Netlify Drop:
+The site deploys itself. Push to `main` and GitHub Actions rebuilds it within about
+a minute — there is no folder to drag anywhere and no build step to run.
 
-1. Save all changes.
-2. Go to https://app.netlify.com/drop
-3. Drag the full `sjcg-website` folder into the page.
-4. Netlify will create a live URL.
+```
+git add -A
+git commit -m "Describe what you changed"
+git push
+```
 
-If the site is already published on Netlify, upload the updated folder again or connect the site to GitHub for ongoing collaboration.
+Watch the run under the repo's **Actions** tab. A green check means it is live.
+
+### First-time setup (one time, per repo)
+
+A repo **owner or admin** must set **Settings → Pages → Build and deployment →
+Source** to **"GitHub Actions"**. Nothing deploys until that is set.
+
+On a repo owned by a personal account, only that account holder can do this —
+collaborators cannot, because personal repos have no admin role to grant. In a GitHub
+organization, any member with the Admin role can.
+
+### If the site moves to a new address
+
+Three lines in `index.html` hardcode the site's own URL (`og:url`, `og:image`,
+`twitter:image`). They control the preview card shown when the link is shared on
+LinkedIn, Instagram, or iMessage. Relative paths do **not** work in these tags, so
+they cannot be made portable — they must be updated together:
+
+```
+sed -i -E 's#(content=")https://[a-z0-9.-]+\.github\.io[^"]*#\1https://your-new-address#g' index.html
+```
+
+Check the result with:
+
+```
+grep -nE 'og:url|og:image"|twitter:image' index.html
+```
